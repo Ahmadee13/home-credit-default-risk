@@ -46,14 +46,14 @@ def run():
     ax.set(xlabel='Mean OLS prediction in each test decile',ylabel='Residual variance')
     save(fig,'ols')
     flow=[]
-    def p(s,size=10,color='#263846'):
-        flow.append(Paragraph(s,ParagraphStyle('text',fontName='Helvetica',fontSize=size,leading=size*1.38,textColor=colors.HexColor(color),spaceAfter=7)))
+    def p(s,size=10):
+        flow.append(Paragraph(s,ParagraphStyle('text',fontName='Helvetica',fontSize=size,leading=size*1.38,textColor=colors.black,spaceAfter=7)))
     def h(s):
-        flow.append(Paragraph(s,ParagraphStyle('heading',fontName='Helvetica-Bold',fontSize=14,leading=17,textColor=colors.HexColor(BLUE),spaceBefore=7,spaceAfter=6)))
+        flow.append(Paragraph(s,ParagraphStyle('heading',fontName='Helvetica-Bold',fontSize=14,leading=17,textColor=colors.black,spaceBefore=7,spaceAfter=6)))
     def page(k,title):
         if flow: flow.append(PageBreak())
-        p(k.upper(),9,BLUE)
-        flow.append(Paragraph(title,ParagraphStyle('title',fontName='Helvetica-Bold',fontSize=25,leading=29,textColor=colors.HexColor('#173440'),spaceAfter=14)))
+        p(k,9)
+        flow.append(Paragraph(title,ParagraphStyle('title',fontName='Helvetica-Bold',fontSize=19,leading=23,textColor=colors.black,spaceAfter=14)))
     def img(name,w=164):
         im=Image(str(FIG/(name+'.png')))
         im.drawHeight*=w*mm/im.drawWidth
@@ -62,9 +62,9 @@ def run():
     def table(rows,widths):
         cells=[]
         for i,row in enumerate(rows):
-            cells.append([Paragraph(escape(str(v)),ParagraphStyle('cell',fontName='Helvetica-Bold' if i==0 else 'Helvetica',fontSize=8.5,leading=11,textColor=colors.white if i==0 else colors.HexColor('#243c47'))) for v in row])
+            cells.append([Paragraph(escape(str(v)),ParagraphStyle('cell',fontName='Helvetica-Bold' if i==0 else 'Helvetica',fontSize=8.5,leading=11,textColor=colors.black)) for v in row])
         tab=Table(cells,colWidths=[w*mm for w in widths],hAlign='LEFT',repeatRows=1)
-        tab.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor(BLUE)),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.HexColor('#eff5f5'),colors.white]),('VALIGN',(0,0),(-1,-1),'TOP'),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5)]))
+        tab.setStyle(TableStyle([('GRID',(0,0),(-1,-1),0.4,colors.black),('VALIGN',(0,0),(-1,-1),'TOP'),('TOPPADDING',(0,0),(-1,-1),5),('BOTTOMPADDING',(0,0),(-1,-1),5)]))
         flow.extend([tab,Spacer(1,4*mm)])
     page('Data Science / Fall 2026','Home Credit Default Risk')
     h('Work distribution')
@@ -157,7 +157,7 @@ def run():
     p('The README gives the dataset download and run order; the notebook follows each phase and displays the fitted results. The labelled test partition supplies all test metrics. The separate unlabelled file is included in cleaned form.')
     def footer(canvas,doc):
         canvas.setFont('Helvetica',8)
-        canvas.setFillColor(colors.HexColor('#506671'))
+        canvas.setFillColor(colors.black)
         canvas.drawString(20*mm,12*mm,'Home Credit Default Risk   /   Fall 2026')
         canvas.drawRightString(190*mm,12*mm,str(doc.page))
     SimpleDocTemplate(str(OUT/'Home_Credit_Report.pdf'),pagesize=A4,rightMargin=20*mm,leftMargin=20*mm,topMargin=16*mm,bottomMargin=18*mm,title='Home Credit Default Risk').build(flow,onFirstPage=footer,onLaterPages=footer)
