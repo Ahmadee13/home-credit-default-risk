@@ -1,0 +1,61 @@
+{
+  "splits": {
+    "test": {
+      "size": 46127,
+      "sum": 3724,
+      "mean": 0.08073362672621241
+    },
+    "train": {
+      "size": 215257,
+      "sum": 17377,
+      "mean": 0.08072675917624049
+    },
+    "validation": {
+      "size": 46127,
+      "sum": 3724,
+      "mean": 0.08073362672621241
+    }
+  },
+  "sentinels": 55374,
+  "rare": {
+    "CODE_GENDER": 4,
+    "NAME_FAMILY_STATUS": 2,
+    "ORGANIZATION_TYPE": 55374
+  },
+  "car_missing": {
+    "N": 1.0,
+    "Y": 6.833308277869648e-05
+  },
+  "occupation_missing": {
+    "Businessman": 0.2222222222222222,
+    "Commercial associate": 0.17255418512752962,
+    "Maternity leave": 0.3333333333333333,
+    "Pensioner": 0.9998967688654898,
+    "State servant": 0.16974385645559745,
+    "Student": 0.2222222222222222,
+    "Unemployed": 1.0,
+    "Working": 0.15730195343472933
+  },
+  "outliers": {
+    "AMT_INCOME_TOTAL": {
+      "q1": 112500.0,
+      "q3": 202500.0,
+      "p99": 472500.0,
+      "maximum": 117000000.0,
+      "flagged": 9856
+    },
+    "AMT_CREDIT": {
+      "q1": 270000.0,
+      "q3": 808650.0,
+      "p99": 1853332.2000000027,
+      "maximum": 4050000.0,
+      "flagged": 4612
+    }
+  },
+  "chi": [
+    694.0750383636075,
+    6.685693614484245e-149,
+    4,
+    0.05678381554243293
+  ]
+}
