@@ -1,4 +1,6 @@
-data/
+/data/*
+!/data/cleaned_labelled.csv.gz
+!/data/cleaned_unlabelled.csv.gz
 __pycache__/
 .ipynb_checkpoints/
 .venv/

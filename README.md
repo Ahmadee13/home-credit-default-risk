@@ -9,6 +9,8 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+To view the saved results, double-click `dashboard.html`, choose **Open notebook**, and select `notebooks/Home_Credit.ipynb`. Select a section to view its charts, tables and code. The dashboard reads the selected file locally. To display new outputs, run the notebook in Jupyter, save it, then open it again in the dashboard.
+
 ## Dataset download
 
 Download `home-credit-default-risk.zip` from the course Google Classroom. Create a `data` folder in the project root and extract these three files directly into it:
@@ -17,10 +19,11 @@ Download `home-credit-default-risk.zip` from the course Google Classroom. Create
 - `application_test.csv` (48,744 rows, 121 columns)
 - `HomeCredit_columns_description.csv` (data dictionary)
 
-Git ignores the `data/` folder. To rebuild the results from the downloaded files and open the notebook, run:
+The submission includes `data/cleaned_labelled.csv.gz` and `data/cleaned_unlabelled.csv.gz`. Only these two cleaned exports are included from the data folder. The notebook uses the original course CSVs to rebuild both exports and train the models.
+
+Start Jupyter from the project root, select **Run All Cells**, and save the notebook after the last cell finishes:
 
 ```powershell
-.\.venv\Scripts\python.exe run_project.py
 .\.venv\Scripts\python.exe -m notebook notebooks/Home_Credit.ipynb
 ```
 
